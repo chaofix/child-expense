@@ -1,0 +1,61 @@
+/*
+ * M-41 — מדיניות פרטיות (PrivacyPage). מסך ציבורי, זמין גם ללא חיבור, לכן אינו
+ * תלוי ב-shell (כותרת/סרגל צד). תכונות לוגיות בלבד (inline/block) — לעולם לא
+ * left/right/top/bottom. צבעי טקסט מלאים (solid) לשם ניגודיות.
+ */
+.privacy-page {
+  display: flex;
+  justify-content: center;
+  padding: var(--sp-4);
+  padding-block-end: var(--sp-10);
+}
+
+.privacy-page__wrap {
+  inline-size: 100%;
+  max-inline-size: 640px;
+}
+
+.privacy-page__back {
+  display: inline-block;
+  margin-block-end: var(--sp-4);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.privacy-page__updated {
+  margin-block-end: var(--sp-6);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.privacy-section {
+  margin-block-end: var(--sp-6);
+}
+
+.privacy-section:last-child {
+  margin-block-end: 0;
+}
+
+.privacy-section h2 {
+  font-size: 1.125rem;
+}
+
+.privacy-section p {
+  color: var(--text);
+}
+
+.privacy-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+  padding-inline-start: var(--sp-5);
+  list-style: disc;
+  color: var(--text);
+}
+
+@media (min-width: 768px) {
+  .privacy-page {
+    padding: var(--sp-7);
+  }
+}

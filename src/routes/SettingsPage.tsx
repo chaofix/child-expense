@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { useTheme } from '../theme/ThemeProvider';
 import { useAuth } from '../auth/AuthProvider';
+import { DeleteAccountModal } from '../components/settings/DeleteAccountModal';
 import { Button, Card, Segmented } from '../components/ds';
 import '../styles/settings.css';
 
@@ -15,6 +16,7 @@ export function SettingsPage() {
   const { theme, toggleTheme, dir, toggleDir } = useTheme();
   const { user, profile, signOut } = useAuth();
   const [signingOut, setSigningOut] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   const handleSignOut = async () => {
     setSigningOut(true);
@@ -134,6 +136,7 @@ export function SettingsPage() {
       <Card className="settings-card">
         <h2>חשבון</h2>
         <Button
+          type="button"
           variant="danger"
           className="settings-sign-out-btn"
           onClick={handleSignOut}
@@ -141,7 +144,18 @@ export function SettingsPage() {
         >
           התנתקות
         </Button>
+
+        <Button
+          type="button"
+          variant="danger"
+          className="settings-sign-out-btn"
+          onClick={() => setDeleteModalOpen(true)}
+        >
+          מחיקת החשבון והנתונים
+        </Button>
       </Card>
+
+      <DeleteAccountModal open={deleteModalOpen} onClose={() => setDeleteModalOpen(false)} />
     </div>
   );
 }

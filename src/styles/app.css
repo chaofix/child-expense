@@ -1,0 +1,52 @@
+/*
+ * M-40 — סגנונות עבור רכיבי root שאינם קשורים למסלול ספציפי: ErrorBoundary ו-
+ * OfflineBanner, שניהם ממורכזים ב-App.tsx מחוץ ל-shell/מסלולים. תכונות לוגיות
+ * בלבד (inline/block), לעולם לא left/right/top/bottom. צבעי טקסט מלאים (solid).
+ */
+
+/* ------------------------------------------------------------------ */
+/* Error boundary full-screen fallback                                  */
+/* ------------------------------------------------------------------ */
+.error-boundary-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding: var(--sp-4);
+  background-color: var(--bg);
+}
+
+.error-boundary-page__wrap {
+  inline-size: 100%;
+  max-inline-size: 420px;
+  text-align: center;
+}
+
+.error-boundary-page__title {
+  margin-block-end: var(--sp-2);
+}
+
+.error-boundary-page__detail {
+  margin-block-end: var(--sp-5);
+  color: var(--text-muted);
+}
+
+.error-boundary-page__btn {
+  inline-size: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Offline banner                                                        */
+/* ------------------------------------------------------------------ */
+.offline-banner {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 600;
+  padding: var(--sp-2) var(--sp-4);
+  background-color: var(--warning-soft);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}

@@ -6,6 +6,7 @@
  * כל הודעות השגיאה הגולמיות מ-Supabase ממופות להודעות עברית ברורות — ראו mapAuthErrorToHebrew.
  */
 import { useState, type FormEvent, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import type { AuthError } from '@supabase/supabase-js';
 import { Button, Card, Field, Tabs, useToast } from '../components/ds';
 import { useAuth } from '../auth/AuthProvider';
@@ -162,6 +163,9 @@ function AuthShell({ children }: { children: ReactNode }) {
           <h1 style={{ textAlign: 'center', marginBlockEnd: 'var(--sp-5)' }}>הכסף שלי</h1>
           {children}
         </Card>
+        <p style={{ textAlign: 'center', marginBlockStart: 'var(--sp-4)', fontSize: '0.8125rem' }}>
+          <Link to="/privacy">מדיניות פרטיות</Link>
+        </p>
       </div>
     </div>
   );

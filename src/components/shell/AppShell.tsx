@@ -100,6 +100,7 @@ export function AppShell() {
 
       <footer className="shell-footer">
         <span>הכסף שלי · כל הזכויות שמורות 2026</span>
+        <Link to="/privacy">מדיניות פרטיות</Link>
         {user ? <span className="shell-status-pill">מחובר</span> : null}
       </footer>
 
