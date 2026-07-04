@@ -1,0 +1,134 @@
+/*
+ * M-30 — מסך הבית (HomePage). Logical CSS properties only (inline/block) —
+ * לעולם לא left/right/top/bottom. צבעי טקסט מלאים (solid), ללא שקיפות, לשם ניגודיות.
+ *
+ * --home-success-text / --home-danger-text: the raw --success/--danger tokens from
+ * tokens.css are tuned for borders/backgrounds, not body text — on light surfaces
+ * --success is only ~2.3:1 and --danger ~3.8:1 against white (both fail WCAG AA
+ * 4.5:1 for normal text). These two page-local variables hold darker/brighter,
+ * AA-checked (>=4.5:1) variants per theme, scoped to this file only.
+ */
+.home-page {
+  --home-success-text: #15803d;
+  --home-danger-text: #b91c1c;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  /* Bottom padding so the CTA never sits flush against the shell's own bottom
+     padding edge on short viewports; shell-content already adds generous
+     block-end padding, this just adds breathing room above it. */
+  padding-block-end: var(--sp-4);
+}
+
+[data-theme='dark'] .home-page {
+  --home-success-text: #22c55e;
+  --home-danger-text: #f87171;
+}
+
+.home-period-row {
+  display: flex;
+}
+
+/* ------------------------------------------------------------------ */
+/* Summary cards                                                        */
+/* ------------------------------------------------------------------ */
+.home-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+.home-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  border-inline-start: 4px solid var(--border);
+}
+
+.home-summary-card--success {
+  border-inline-start-color: var(--success);
+}
+
+.home-summary-card--danger {
+  border-inline-start-color: var(--danger);
+}
+
+.home-summary-card__label {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.home-summary-card__value {
+  margin: 0;
+  /* Large (28px) + bold also satisfies the WCAG "large text" 3:1 contrast floor
+     as a second layer of safety on top of the 4.5:1 --home-*-text colors below. */
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.home-summary-card--success .home-summary-card__value {
+  color: var(--home-success-text);
+}
+
+.home-summary-card--danger .home-summary-card__value {
+  color: var(--home-danger-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Error state                                                          */
+/* ------------------------------------------------------------------ */
+.home-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--danger);
+  border-radius: var(--radius-lg);
+}
+
+.home-error__message {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/* Empty state                                                          */
+/* ------------------------------------------------------------------ */
+.home-empty {
+  padding: var(--sp-5);
+  background-color: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.home-empty p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Primary CTA                                                          */
+/* ------------------------------------------------------------------ */
+.home-cta {
+  inline-size: 100%;
+  min-block-size: 48px;
+  font-size: 1.0625rem;
+}
+
+/* Narrow phones: drop the two summary cards to a single column so amounts
+   never wrap awkwardly. */
+@media (max-width: 360px) {
+  .home-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,234 @@
+/*
+ * M-32 — מסך היסטוריית תנועות. לוגיקת CSS פיזית אסורה: שימוש בתכונות לוגיות
+ * בלבד (inline/block), לעולם לא left/right/top/bottom.
+ */
+
+.history-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+/* ------------------------------------------------------------------ */
+/* Filters row                                                          */
+/* ------------------------------------------------------------------ */
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  padding: var(--sp-3) 0;
+}
+
+.history-filters__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.history-filters__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* List                                                                 */
+/* ------------------------------------------------------------------ */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.history-item__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.history-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.history-item__badge {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--sp-3);
+  padding-block: 4px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.history-item__badge--income {
+  background-color: rgba(34, 197, 94, 0.14);
+  color: var(--success);
+}
+
+[data-theme='dark'] .history-item__badge--income {
+  background-color: rgba(34, 197, 94, 0.22);
+}
+
+.history-item__badge--expense {
+  background-color: rgba(239, 68, 68, 0.14);
+  color: var(--danger);
+}
+
+[data-theme='dark'] .history-item__badge--expense {
+  background-color: rgba(239, 68, 68, 0.22);
+}
+
+.history-item__amount {
+  font-size: 1.125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.history-item__amount--income {
+  color: var(--success);
+}
+
+.history-item__amount--expense {
+  color: var(--danger);
+}
+
+.history-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.history-item__dot {
+  color: var(--text-soft);
+}
+
+.history-item__description {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding-block-start: var(--sp-1);
+}
+
+/* "Danger ghost": structurally a ghost button, colored to signal a destructive action. */
+.history-item__delete-btn {
+  color: var(--danger);
+}
+
+.history-item__delete-btn:hover:not(:disabled) {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Loading skeleton card                                                */
+/* ------------------------------------------------------------------ */
+.history-item__skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ------------------------------------------------------------------ */
+/* Error / empty states                                                 */
+/* ------------------------------------------------------------------ */
+.history-error,
+.history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.history-error__message {
+  margin: 0;
+  color: var(--danger);
+}
+
+.history-empty {
+  align-items: center;
+  text-align: center;
+}
+
+.history-empty p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Load more                                                            */
+/* ------------------------------------------------------------------ */
+.history-load-more {
+  display: flex;
+  justify-content: center;
+  padding-block-start: var(--sp-2);
+}
+
+/* ------------------------------------------------------------------ */
+/* Edit form (inside EditTransactionModal)                              */
+/* ------------------------------------------------------------------ */
+.history-edit-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-edit-form__segmented-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-block-end: var(--sp-4);
+}
+
+.history-edit-form__segmented-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.history-edit-form__segmented-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--danger);
+}
+
+/* The Segmented control's fixed-height items don't wrap internally; allow the
+   control itself to wrap onto multiple lines when there are more options
+   (e.g. payment methods) than fit on a narrow viewport. */
+.history-edit-form__segmented-field .ds-segmented {
+  flex-wrap: wrap;
+  inline-size: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Delete confirmation modal                                            */
+/* ------------------------------------------------------------------ */
+.history-delete-modal__summary {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}

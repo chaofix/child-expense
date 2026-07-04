@@ -1,0 +1,296 @@
+/*
+ * M-31 — סגנונות אשף הוספת תנועה (/add).
+ * לוגי בלבד (inline/block) — לעולם לא left/right/top/bottom.
+ */
+
+.wizard-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  max-inline-size: 560px;
+  margin-inline: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Progress indicator                                                   */
+/* ------------------------------------------------------------------ */
+.wizard-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.wizard-progress__text {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wizard-progress__dots {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.wizard-progress__dot {
+  inline-size: 28px;
+  block-size: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-3);
+  transition: background-color 0.15s ease;
+}
+
+.wizard-progress__dot--done {
+  background-color: var(--primary-soft);
+}
+
+.wizard-progress__dot--current {
+  background-color: var(--primary);
+}
+
+/* ------------------------------------------------------------------ */
+/* Kind-switch hint (payment/work-type reset notice)                    */
+/* ------------------------------------------------------------------ */
+.wizard-kind-switch-hint {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  background-color: var(--primary-soft);
+  color: var(--text);
+  font-size: 0.8125rem;
+  border-inline-start: 4px solid var(--primary);
+}
+
+/* ------------------------------------------------------------------ */
+/* Step container + heading                                             */
+/* ------------------------------------------------------------------ */
+.wizard-step-container {
+  min-block-size: 320px;
+}
+
+.wizard-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.wizard-step__heading {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.wizard-step__heading:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.wizard-step__subtitle {
+  margin: calc(-1 * var(--sp-3)) 0 0;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Option groups + option buttons (kind / payment / work-type)          */
+/* ------------------------------------------------------------------ */
+.wizard-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.wizard-option-group--stacked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.wizard-option-group--grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+}
+
+.wizard-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  min-block-size: 64px;
+  padding: var(--sp-4);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.wizard-option:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-2);
+}
+
+.wizard-option:active {
+  transform: scale(0.98);
+}
+
+.wizard-option__label {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.wizard-option__hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* Kind step: extra-tall stacked buttons per PRD ("two large buttons"). */
+.wizard-option--kind {
+  min-block-size: 96px;
+}
+
+.wizard-option--selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.wizard-option--selected .wizard-option__label {
+  color: var(--primary);
+}
+
+.wizard-option--success.wizard-option--selected {
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+}
+
+.wizard-option--success.wizard-option--selected .wizard-option__label {
+  color: var(--success);
+}
+
+.wizard-option--danger.wizard-option--selected {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+.wizard-option--danger.wizard-option--selected .wizard-option__label {
+  color: var(--danger);
+}
+
+@media (min-width: 480px) {
+  .wizard-option-group--grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Details step (amount / date / description)                           */
+/* ------------------------------------------------------------------ */
+.wizard-amount-input {
+  font-variant-numeric: tabular-nums;
+}
+
+.wizard-char-count {
+  margin: calc(-1 * var(--sp-3)) 0 0;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  text-align: end;
+}
+
+/* ------------------------------------------------------------------ */
+/* Review step                                                          */
+/* ------------------------------------------------------------------ */
+.wizard-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.wizard-review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: start;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.wizard-review-row:hover:not(:disabled) {
+  border-color: var(--primary);
+  background-color: var(--surface-2);
+}
+
+.wizard-review-row:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.wizard-review-row__label {
+  flex: 1;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wizard-review-row__value {
+  flex: 1.4;
+  font-weight: 700;
+  text-align: end;
+}
+
+.wizard-review-row__edit-hint {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--primary);
+}
+
+.wizard-save-error {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  background-color: rgba(239, 68, 68, 0.08);
+  border-inline-start: 4px solid var(--danger);
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.wizard-save-error__prefix {
+  font-weight: 700;
+}
+
+.wizard-save-btn {
+  inline-size: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Bottom nav (back / continue)                                         */
+/* ------------------------------------------------------------------ */
+.wizard-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.wizard-nav .ds-btn {
+  min-inline-size: 96px;
+}

@@ -1,0 +1,116 @@
+/**
+ * Settings page styles — RTL-aware, theme-aware, mobile-first.
+ * Logical CSS properties + Spider DS tokens only.
+ */
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  max-inline-size: 600px;
+  margin-inline: auto;
+}
+
+.settings-page > h1 {
+  color: var(--text);
+  margin: 0;
+  margin-block-end: var(--sp-3);
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.settings-card > h2 {
+  color: var(--text);
+  margin: 0;
+  margin-block-end: var(--sp-2);
+}
+
+/* Theme & Direction Sections */
+.settings-section {
+  padding-block: var(--sp-3);
+}
+
+/* Profile Section */
+.settings-profile {
+  display: flex;
+  gap: var(--sp-4);
+  align-items: flex-start;
+}
+
+.settings-avatar {
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.settings-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  flex: 1;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.settings-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.settings-value {
+  font-size: 1rem;
+  color: var(--text);
+  word-break: break-all;
+}
+
+/* Linked Providers */
+.settings-providers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.settings-provider-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+  min-block-size: 44px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.settings-check-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  flex-shrink: 0;
+  color: var(--success);
+}
+
+/* Sign Out Button */
+.settings-sign-out-btn {
+  inline-size: 100%;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .settings-page {
+    padding: var(--sp-6);
+  }
+
+  .settings-profile {
+    align-items: center;
+  }
+}
