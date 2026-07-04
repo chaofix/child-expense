@@ -1,0 +1,82 @@
+/*
+ * Spider DS — design tokens.
+ * Single source of truth for color, radius, spacing, and shadow.
+ * Do not hardcode these values elsewhere; reference the custom properties.
+ */
+:root {
+  /* Brand / primary */
+  --primary: #4068f9;
+  --primary-hover: #2f55e0;
+  --primary-active: #2546c2;
+  --primary-soft: rgba(64, 104, 249, 0.1);
+  --primary-ring: rgba(64, 104, 249, 0.3);
+
+  /* Surfaces */
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --surface-2: #f0f2f7;
+  --surface-3: #e8ebf3;
+  --border: #e0e4ef;
+  --border-strong: #c9d0e0;
+
+  /* Text */
+  --text: #1a2438;
+  --text-muted: #5a6680;
+  --text-soft: #8895ae;
+  --text-on-primary: #ffffff;
+
+  /* Semantic */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #06b6d4;
+
+  /* Radius scale: controls 6-8px, cards/modals 12-16px */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Spacing scale (4/8/12/16/20/24/32/40/48/64) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 48px;
+  --sp-10: 64px;
+
+  /* Shadows — soft in light mode */
+  --shadow-sm: 0 1px 2px rgba(26, 36, 56, 0.06);
+  --shadow: 0 2px 8px rgba(26, 36, 56, 0.08);
+  --shadow-lg: 0 8px 24px rgba(26, 36, 56, 0.12);
+  --shadow-xl: 0 16px 48px rgba(26, 36, 56, 0.18);
+}
+
+[data-theme='dark'] {
+  --bg: #0f1623;
+  --surface: #1a2438;
+  --surface-2: #222e44;
+  --surface-3: #2a3650;
+  --border: #2e3a55;
+  --border-strong: #3b4a6b;
+  --text: #e8edf8;
+  --text-muted: #8899bb;
+  --text-soft: #6e7c9a;
+
+  --primary: #5a7fff;
+  --primary-hover: #4068f9;
+  --primary-active: #2f55e0;
+  --primary-soft: rgba(90, 127, 255, 0.16);
+  --primary-ring: rgba(90, 127, 255, 0.35);
+
+  /* Shadows — deeper under dark mode */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
