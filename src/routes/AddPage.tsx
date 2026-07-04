@@ -263,6 +263,11 @@ export function AddPage() {
 
   return (
     <div className="wizard-page">
+      {/* Page-level H1 (visually hidden — the wizard's per-step H2 headings are the
+          visible titles). Gives the route a proper top-of-hierarchy heading like
+          every other page, so the wizard's H2s nest correctly under an H1. */}
+      <h1 className="visually-hidden">הוספת תנועה</h1>
+
       <div aria-live="polite" className="visually-hidden">
         {announcement}
       </div>

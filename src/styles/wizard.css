@@ -201,7 +201,9 @@
 .wizard-char-count {
   margin: calc(-1 * var(--sp-3)) 0 0;
   font-size: 0.75rem;
-  color: var(--text-soft);
+  /* --text-soft fails AA (~2.8:1 light) for this counter text; --text-muted
+     meets 4.5:1 in both themes. */
+  color: var(--text-muted);
   text-align: end;
 }
 

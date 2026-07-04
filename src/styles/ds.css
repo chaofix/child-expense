@@ -69,18 +69,41 @@
   display: inline-flex;
 }
 
+/*
+ * Filled-button backgrounds (--btn-*-bg): white label text over the raw brand
+ * fills fails WCAG AA 4.5:1 for normal-size button text — dark-mode --primary
+ * (#5a7fff) is only 3.55:1, --danger (#ef4444) 3.76:1, --success (#22c55e)
+ * 2.28:1 with white. These component-scoped variables hold AA-checked (>=4.5:1
+ * with white) fills; the underlying brand tokens (used for borders/accents at
+ * the 3:1 UI floor) are intentionally left unchanged.
+ */
+.ds-btn {
+  --btn-primary-bg: var(--primary);
+  --btn-primary-bg-hover: var(--primary-hover);
+  --btn-primary-bg-active: var(--primary-active);
+  --btn-danger-bg: #dc2626;
+  --btn-success-bg: #15803d;
+}
+
+[data-theme='dark'] .ds-btn {
+  /* Dark --primary (#5a7fff) → white text = 3.55:1; step to #4068f9 = 4.60:1. */
+  --btn-primary-bg: #4068f9;
+  --btn-primary-bg-hover: #5a7fff;
+  --btn-primary-bg-active: #2f55e0;
+}
+
 /* Variants */
 .ds-btn--primary {
-  background-color: var(--primary);
+  background-color: var(--btn-primary-bg);
   color: var(--text-on-primary);
 }
 
 .ds-btn--primary:hover:not(:disabled) {
-  background-color: var(--primary-hover);
+  background-color: var(--btn-primary-bg-hover);
 }
 
 .ds-btn--primary:active:not(:disabled) {
-  background-color: var(--primary-active);
+  background-color: var(--btn-primary-bg-active);
 }
 
 .ds-btn--ghost {
@@ -98,7 +121,7 @@
 }
 
 .ds-btn--danger {
-  background-color: var(--danger);
+  background-color: var(--btn-danger-bg);
   color: var(--text-on-primary);
 }
 
@@ -107,7 +130,7 @@
 }
 
 .ds-btn--success {
-  background-color: var(--success);
+  background-color: var(--btn-success-bg);
   color: var(--text-on-primary);
 }
 

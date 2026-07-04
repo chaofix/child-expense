@@ -4,9 +4,24 @@
  */
 
 .history-page {
+  /* --history-success-text / --history-danger-text: like HomePage, the raw
+     --success/--danger brand tokens are tuned for borders/fills, not body text
+     — on the light surface (and the light tinted badge backgrounds) --success is
+     only ~2.0-2.3:1 and --danger ~3.1-3.8:1 against the pixels behind the label
+     (both fail WCAG AA 4.5:1 for normal text). These page-local variables hold
+     AA-checked (>=4.5:1 on both the plain surface AND the composited badge tint)
+     variants per theme, scoped to this file only — brand tokens stay untouched. */
+  --history-success-text: #166534;
+  --history-danger-text: #b91c1c;
+
   display: flex;
   flex-direction: column;
   gap: var(--sp-5);
+}
+
+[data-theme='dark'] .history-page {
+  --history-success-text: #34d977;
+  --history-danger-text: #fca5a5;
 }
 
 /* ------------------------------------------------------------------ */
@@ -65,7 +80,7 @@
 
 .history-item__badge--income {
   background-color: rgba(34, 197, 94, 0.14);
-  color: var(--success);
+  color: var(--history-success-text);
 }
 
 [data-theme='dark'] .history-item__badge--income {
@@ -74,7 +89,7 @@
 
 .history-item__badge--expense {
   background-color: rgba(239, 68, 68, 0.14);
-  color: var(--danger);
+  color: var(--history-danger-text);
 }
 
 [data-theme='dark'] .history-item__badge--expense {
@@ -88,11 +103,11 @@
 }
 
 .history-item__amount--income {
-  color: var(--success);
+  color: var(--history-success-text);
 }
 
 .history-item__amount--expense {
-  color: var(--danger);
+  color: var(--history-danger-text);
 }
 
 .history-item__meta {
