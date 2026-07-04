@@ -1,0 +1,367 @@
+/*
+ * M-23 + M-24 — App shell layout: sticky header, desktop sidebar, mobile drawer,
+ * footer. Logical CSS properties only (inline/block) — never left/right/top/bottom.
+ */
+
+:root {
+  --shell-header-block-size: 72px;
+  --shell-header-block-size-shrunk: 52px;
+  --shell-sidebar-inline-size: 272px;
+  --shell-content-max-inline-size: 1280px;
+}
+
+/* Sticky header height changes between states (72px / 52px shrunk) — keep any
+   in-page anchor scroll (e.g. the skip link's #main-content target) clear of it. */
+html {
+  scroll-padding-block-start: var(--shell-header-block-size);
+}
+
+/* ------------------------------------------------------------------ */
+/* Grid                                                                 */
+/* ------------------------------------------------------------------ */
+.shell-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    'header'
+    'main'
+    'footer';
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  background-color: var(--bg);
+}
+
+@media (min-width: 768px) {
+  .shell-grid {
+    grid-template-columns: var(--shell-sidebar-inline-size) 1fr;
+    grid-template-areas:
+      'header header'
+      'sidebar main'
+      'sidebar footer';
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Header                                                               */
+/* ------------------------------------------------------------------ */
+.shell-header {
+  grid-area: header;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 500;
+  block-size: var(--shell-header-block-size);
+  background-color: var(--surface);
+  border-block-end: 1px solid transparent;
+  transition:
+    block-size 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.shell-header--shrunk {
+  block-size: var(--shell-header-block-size-shrunk);
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-block-end-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme='dark'] .shell-header--shrunk {
+  background-color: rgba(26, 36, 56, 0.72);
+}
+
+.shell-header__inner {
+  block-size: 100%;
+  max-inline-size: var(--shell-content-max-inline-size);
+  margin-inline: auto;
+  padding-inline: var(--sp-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 768px) {
+  .shell-header__inner {
+    padding-inline: var(--sp-7);
+  }
+}
+
+.shell-header__start,
+.shell-header__end {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.shell-hamburger {
+  display: inline-flex;
+}
+
+@media (min-width: 768px) {
+  .shell-hamburger {
+    display: none;
+  }
+}
+
+.shell-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.shell-title:hover {
+  color: var(--primary);
+}
+
+/* ------------------------------------------------------------------ */
+/* Desktop sidebar                                                      */
+/* ------------------------------------------------------------------ */
+.shell-sidebar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .shell-sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    inset-block-start: var(--shell-header-block-size);
+    block-size: calc(100vh - var(--shell-header-block-size));
+    block-size: calc(100dvh - var(--shell-header-block-size));
+    padding: var(--sp-5) var(--sp-4);
+    background-color: var(--surface);
+    border-inline-end: 1px solid var(--border);
+    overflow-y: auto;
+  }
+}
+
+.shell-sidebar__footer {
+  padding-block-start: var(--sp-4);
+  border-block-start: 1px solid var(--border);
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared nav list (sidebar + drawer)                                   */
+/* ------------------------------------------------------------------ */
+.shell-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.shell-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-block-size: 44px;
+  padding-inline: var(--sp-3);
+  padding-block: var(--sp-2);
+  border-radius: var(--radius);
+  border-inline-start: 3px solid transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.shell-nav-link:hover {
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+
+.shell-nav-link--active {
+  background-color: var(--primary-soft);
+  border-inline-start-color: var(--primary);
+  color: var(--primary);
+}
+
+.shell-nav-link__icon {
+  flex-shrink: 0;
+}
+
+.shell-signout-btn {
+  inline-size: 100%;
+  justify-content: flex-start;
+  gap: var(--sp-3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile drawer                                                        */
+/* ------------------------------------------------------------------ */
+.shell-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background-color: rgba(15, 22, 35, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 1;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.shell-drawer-overlay--closed {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.shell-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 950;
+  inline-size: min(84vw, 320px);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-xl);
+  visibility: visible;
+  transition:
+    transform 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.shell-drawer--closed {
+  visibility: hidden;
+}
+
+/* Off-canvas position depends on writing direction: inset-inline-start: 0 pins the
+   drawer to the physical right edge in RTL and the physical left edge in LTR, so the
+   "hidden" transform must push it toward opposite physical directions per mode.
+   translateX itself is not a logical property (no logical transform axis exists in
+   CSS), so the direction-aware sign is scoped behind [dir] attribute selectors —
+   this only sets the physical sign of an already-logical position, it does not
+   introduce a left/right/top/bottom property. */
+[dir='rtl'] .shell-drawer--closed {
+  transform: translateX(100%);
+}
+
+[dir='ltr'] .shell-drawer--closed {
+  transform: translateX(-100%);
+}
+
+.shell-drawer--open {
+  transform: translateX(0);
+}
+
+.shell-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-4);
+  border-block-end: 1px solid var(--border);
+}
+
+.shell-drawer__title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.shell-drawer__nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-4);
+}
+
+.shell-drawer__footer {
+  padding: var(--sp-4);
+  border-block-start: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-drawer,
+  .shell-drawer-overlay {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .shell-drawer-overlay,
+  .shell-drawer {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Main content                                                         */
+/* ------------------------------------------------------------------ */
+.shell-main {
+  grid-area: main;
+  min-inline-size: 0;
+}
+
+.shell-content {
+  max-inline-size: var(--shell-content-max-inline-size);
+  margin-inline: auto;
+  padding-inline: var(--sp-4);
+  padding-block-start: var(--sp-5);
+  /* Generous bottom padding so CTA buttons never sit flush with the viewport edge
+     or the fixed toast container on mobile. */
+  padding-block-end: var(--sp-10);
+}
+
+@media (min-width: 768px) {
+  .shell-content {
+    padding-inline: var(--sp-7);
+    padding-block-start: var(--sp-7);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer                                                               */
+/* ------------------------------------------------------------------ */
+.shell-footer {
+  grid-area: footer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.shell-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--sp-3);
+  padding-block: 2px;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/* Full-screen centered states (auth guard loading spinner)             */
+/* ------------------------------------------------------------------ */
+.shell-fullscreen-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  gap: var(--sp-3);
+}
+
+.shell-fullscreen-center__text {
+  color: var(--text-muted);
+  margin: 0;
+}
