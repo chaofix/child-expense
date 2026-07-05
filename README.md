@@ -2,6 +2,12 @@
 
 אפליקציית ניהול כספים לילדים ובני נוער עובדים (שמרטפות, שיעורים פרטיים, עבודות מזדמנות). האפליקציה מאפשרת רישום מהיר של הכנסות והוצאות וצפייה בסיכומים יומיים, שבועיים וחודשיים — בממשק בעברית, RTL מלא, מותאם לנייד.
 
+- **אפליקציה חיה:** https://chaofix.github.io/child-expense/
+- **מאגר:** https://github.com/chaofix/child-expense
+- **Backend:** פרויקט Supabase `child-expense` (eu-central-1), כל הטבלאות עם RLS + FORCE
+- **אדמין:** itzik.pop@gmail.com (צפייה בכל הנתונים, read-only, נאכף ברמת RLS)
+- **דוח QA:** ראו `docs/qa-report-m42.md`
+
 ## מחסנית טכנולוגית
 
 - **Vite** — כלי בנייה.
